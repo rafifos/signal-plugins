@@ -3,7 +3,7 @@
  * Last updated on Fri Nov 27 2026
  *
  * Author: Rafael "rafifos" Julio <development@rafifos.dev>
- * Version: v2.0.2
+ * Version: v2.0.3
  *
  * Initially based on the Leobog Hi75 plugin maintained by the Nollie community at https://github.com/NollieL/SignalRgb_CN_Key/blob/20be9ea0a5a8d1f15c80b2df6d0c7d731ae6a4c0/Leobog%20Hi75.js
  * Later rebased against SignalRGB's SinoWealth plugin.
@@ -31,7 +31,12 @@
  * - Center Space between it's neighboring keys
  *
  * v2.0.2
- * - Changed forcedColor default value to #ffffff.
+ * - Changed forcedColor default value to #ffffff
+
+ *
+ * v2.0.3
+ * - Fix detection on SignalRGB for Linux, whose HID backend reports every
+ *   endpoint with collection 0x0000
  */
 
 /**
@@ -427,7 +432,8 @@ export function Validate(endpoint) {
     endpoint.interface === 1 &&
     endpoint.usage === 0x0001 &&
     endpoint.usage_page === 0xff00 &&
-    endpoint.collection === 0x0006
+    // Linux's HID backend reports every collection as 0x0000.
+    (endpoint.collection === 0x0000 || endpoint.collection === 0x0006)
   );
 }
 
