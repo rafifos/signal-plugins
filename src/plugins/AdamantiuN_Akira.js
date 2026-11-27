@@ -1,9 +1,9 @@
 /*
  * Created on Tue Mar 18 2025
- * Last updated on Wed Jul 04 2025
+ * Last updated on Fri Nov 27 2026
  *
  * Author: Rafael "rafifos" Julio <development@rafifos.dev>
- * Version: v2.0.1
+ * Version: v2.0.2
  *
  * Initially based on the Leobog Hi75 plugin maintained by the Nollie community at https://github.com/NollieL/SignalRgb_CN_Key/blob/20be9ea0a5a8d1f15c80b2df6d0c7d731ae6a4c0/Leobog%20Hi75.js
  * Later rebased against SignalRGB's SinoWealth plugin.
@@ -29,6 +29,9 @@
  * v2.0.1
  * - Add Right Alt mappings
  * - Center Space between it's neighboring keys
+ *
+ * v2.0.2
+ * - Changed forcedColor default value to #ffffff.
  */
 
 /**
@@ -392,7 +395,7 @@ export function ControllableParameters() {
       min: "0",
       max: "360",
       type: "color",
-      default: "#009bde",
+      default: "#ffffff",
     },
   ];
 }
