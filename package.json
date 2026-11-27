@@ -18,7 +18,7 @@
     "url": "git+https://github.com/rafifos/signal-plugins.git"
   },
   "scripts": {
-    "lint": "biome lint --error-on-warnings ./src"
+    "lint": "biome check --write --unsafe"
   },
   "packageManager": "pnpm@10.6.3",
   "devDependencies": {
